@@ -1,0 +1,28 @@
+{
+  "login": {
+    "title": "Welcome to VeriFarm",
+    "mobile_tab": "Mobile OTP",
+    "aadhaar_tab": "Aadhaar OTP",
+    "license_tab": "License",
+    "send_otp": "Send OTP",
+    "verify": "Verify"
+  },
+  "farmer": {
+    "passport_title": "Farmer Passport",
+    "harvest_title": "My Harvests",
+    "payment_title": "Payments",
+    "price_check": "Check Price"
+  },
+  "trust": {
+    "trusted": "Trusted",
+    "standard": "Standard",
+    "watch_list": "Watch List",
+    "suspended": "Suspended"
+  },
+  "price": {
+    "msp_label": "Minimum Support Price",
+    "mandi_avg": "Mandi Average",
+    "allowed_range": "Allowed Range",
+    "below_msp_warning": "⚠️ Below MSP! Transaction will be blocked."
+  }
+}

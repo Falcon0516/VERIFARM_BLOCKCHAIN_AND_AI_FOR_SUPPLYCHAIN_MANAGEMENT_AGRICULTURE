@@ -1,0 +1,10 @@
+{
+  "name": "@verifarm/qr-service",
+  "version": "0.1.0",
+  "private": true,
+  "description": "QR code generation and validation library",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}

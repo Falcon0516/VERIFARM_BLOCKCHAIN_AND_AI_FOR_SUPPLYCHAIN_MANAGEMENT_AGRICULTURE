@@ -1,0 +1,110 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: verifarm-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-verifarm}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-verifarm}
+      POSTGRES_DB: ${POSTGRES_DB:-verifarm}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # - ./init-sql:/docker-entrypoint-initdb.d
+    networks:
+      - verifarm-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U verifarm"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: verifarm-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redisdata:/data
+    networks:
+      - verifarm-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  saathi-backend:
+    build:
+      context: ../apps/backend
+    container_name: verifarm-backend
+    ports:
+      - "4000:4000"
+    env_file:
+      - .env
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - verifarm-network
+
+  consumer-web:
+    build:
+      context: ../apps/consumer-web
+    container_name: verifarm-consumer-web
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    networks:
+      - verifarm-network
+
+  gov-dashboard:
+    build:
+      context: ../apps/gov-dashboard
+    container_name: verifarm-gov-dashboard
+    ports:
+      - "3001:3001"
+    env_file:
+      - .env
+    networks:
+      - verifarm-network
+
+  ai-engine:
+    build:
+      context: ../apps/ai-engine
+    container_name: verifarm-ai-engine
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    networks:
+      - verifarm-network
+
+  saathi-bridge:
+    build:
+      context: ../saathi_bridge
+    container_name: saathi-bridge
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    networks:
+      - verifarm-network
+
+volumes:
+  pgdata:
+  redisdata:
+
+networks:
+  verifarm-network:
+    driver: bridge

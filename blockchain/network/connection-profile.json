@@ -1,0 +1,194 @@
+{
+    "name": "verifarm-network",
+    "version": "1.0.0",
+    "client": {
+        "organization": "GovernmentOrg",
+        "connection": {
+            "timeout": {
+                "peer": {
+                    "endorser": "300"
+                }
+            }
+        }
+    },
+    "organizations": {
+        "GovernmentOrg": {
+            "mspid": "GovernmentOrgMSP",
+            "peers": [
+                "peer0.gov.verifarm.in",
+                "peer1.gov.verifarm.in"
+            ],
+            "certificateAuthorities": [
+                "ca.gov.verifarm.in"
+            ]
+        },
+        "MandiOrg": {
+            "mspid": "MandiOrgMSP",
+            "peers": [
+                "peer0.mandi.verifarm.in",
+                "peer1.mandi.verifarm.in"
+            ],
+            "certificateAuthorities": [
+                "ca.mandi.verifarm.in"
+            ]
+        },
+        "FPOOrg": {
+            "mspid": "FPOOrgMSP",
+            "peers": [
+                "peer0.fpo.verifarm.in",
+                "peer1.fpo.verifarm.in"
+            ],
+            "certificateAuthorities": [
+                "ca.fpo.verifarm.in"
+            ]
+        },
+        "TransporterOrg": {
+            "mspid": "TransporterOrgMSP",
+            "peers": [
+                "peer0.transporter.verifarm.in",
+                "peer1.transporter.verifarm.in"
+            ],
+            "certificateAuthorities": [
+                "ca.transporter.verifarm.in"
+            ]
+        },
+        "ProcessorOrg": {
+            "mspid": "ProcessorOrgMSP",
+            "peers": [
+                "peer0.processor.verifarm.in",
+                "peer1.processor.verifarm.in"
+            ],
+            "certificateAuthorities": [
+                "ca.processor.verifarm.in"
+            ]
+        },
+        "RetailerOrg": {
+            "mspid": "RetailerOrgMSP",
+            "peers": [
+                "peer0.retailer.verifarm.in",
+                "peer1.retailer.verifarm.in"
+            ],
+            "certificateAuthorities": [
+                "ca.retailer.verifarm.in"
+            ]
+        }
+    },
+    "peers": {
+        "peer0.gov.verifarm.in": {
+            "url": "grpcs://localhost:7051",
+            "tlsCACerts": {
+                "path": "crypto-config/peerOrganizations/gov.verifarm.in/tlsca/tlsca.gov.verifarm.in-cert.pem"
+            },
+            "grpcOptions": {
+                "ssl-target-name-override": "peer0.gov.verifarm.in"
+            }
+        },
+        "peer0.mandi.verifarm.in": {
+            "url": "grpcs://localhost:8051",
+            "tlsCACerts": {
+                "path": "crypto-config/peerOrganizations/mandi.verifarm.in/tlsca/tlsca.mandi.verifarm.in-cert.pem"
+            },
+            "grpcOptions": {
+                "ssl-target-name-override": "peer0.mandi.verifarm.in"
+            }
+        },
+        "peer0.fpo.verifarm.in": {
+            "url": "grpcs://localhost:9051",
+            "tlsCACerts": {
+                "path": "crypto-config/peerOrganizations/fpo.verifarm.in/tlsca/tlsca.fpo.verifarm.in-cert.pem"
+            },
+            "grpcOptions": {
+                "ssl-target-name-override": "peer0.fpo.verifarm.in"
+            }
+        },
+        "peer0.transporter.verifarm.in": {
+            "url": "grpcs://localhost:10051",
+            "tlsCACerts": {
+                "path": "crypto-config/peerOrganizations/transporter.verifarm.in/tlsca/tlsca.transporter.verifarm.in-cert.pem"
+            },
+            "grpcOptions": {
+                "ssl-target-name-override": "peer0.transporter.verifarm.in"
+            }
+        },
+        "peer0.processor.verifarm.in": {
+            "url": "grpcs://localhost:11051",
+            "tlsCACerts": {
+                "path": "crypto-config/peerOrganizations/processor.verifarm.in/tlsca/tlsca.processor.verifarm.in-cert.pem"
+            },
+            "grpcOptions": {
+                "ssl-target-name-override": "peer0.processor.verifarm.in"
+            }
+        },
+        "peer0.retailer.verifarm.in": {
+            "url": "grpcs://localhost:12051",
+            "tlsCACerts": {
+                "path": "crypto-config/peerOrganizations/retailer.verifarm.in/tlsca/tlsca.retailer.verifarm.in-cert.pem"
+            },
+            "grpcOptions": {
+                "ssl-target-name-override": "peer0.retailer.verifarm.in"
+            }
+        }
+    },
+    "certificateAuthorities": {
+        "ca.gov.verifarm.in": {
+            "url": "https://localhost:7054",
+            "caName": "ca-gov",
+            "tlsCACerts": {
+                "path": "crypto-config/peerOrganizations/gov.verifarm.in/tlsca/tlsca.gov.verifarm.in-cert.pem"
+            },
+            "httpOptions": {
+                "verify": false
+            }
+        },
+        "ca.mandi.verifarm.in": {
+            "url": "https://localhost:8054",
+            "caName": "ca-mandi",
+            "tlsCACerts": {
+                "path": "crypto-config/peerOrganizations/mandi.verifarm.in/tlsca/tlsca.mandi.verifarm.in-cert.pem"
+            },
+            "httpOptions": {
+                "verify": false
+            }
+        },
+        "ca.fpo.verifarm.in": {
+            "url": "https://localhost:9054",
+            "caName": "ca-fpo",
+            "tlsCACerts": {
+                "path": "crypto-config/peerOrganizations/fpo.verifarm.in/tlsca/tlsca.fpo.verifarm.in-cert.pem"
+            },
+            "httpOptions": {
+                "verify": false
+            }
+        },
+        "ca.transporter.verifarm.in": {
+            "url": "https://localhost:10054",
+            "caName": "ca-transporter",
+            "tlsCACerts": {
+                "path": "crypto-config/peerOrganizations/transporter.verifarm.in/tlsca/tlsca.transporter.verifarm.in-cert.pem"
+            },
+            "httpOptions": {
+                "verify": false
+            }
+        },
+        "ca.processor.verifarm.in": {
+            "url": "https://localhost:11054",
+            "caName": "ca-processor",
+            "tlsCACerts": {
+                "path": "crypto-config/peerOrganizations/processor.verifarm.in/tlsca/tlsca.processor.verifarm.in-cert.pem"
+            },
+            "httpOptions": {
+                "verify": false
+            }
+        },
+        "ca.retailer.verifarm.in": {
+            "url": "https://localhost:12054",
+            "caName": "ca-retailer",
+            "tlsCACerts": {
+                "path": "crypto-config/peerOrganizations/retailer.verifarm.in/tlsca/tlsca.retailer.verifarm.in-cert.pem"
+            },
+            "httpOptions": {
+                "verify": false
+            }
+        }
+    }
+}

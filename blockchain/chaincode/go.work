@@ -1,0 +1,10 @@
+go 1.21
+
+use (
+	./farmer-identity
+	./harvest-token
+	./mandi-transaction
+	./custody-transfer
+	./processing
+	./trust-score
+)

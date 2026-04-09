@@ -1,0 +1,20 @@
+{
+  "name": "@verifarm/gov-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "React 18 + Vite government dashboard",
+  "scripts": {
+    "dev": "echo \"TODO: Implement dashboard dev script\"",
+    "build": "echo \"TODO: Implement dashboard build script\"",
+    "test": "echo \"TODO: Implement dashboard test script\"",
+    "lint": "eslint src/"
+  },
+  "dependencies": {
+    "@verifarm/shared-types": "*",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0"
+  }
+}

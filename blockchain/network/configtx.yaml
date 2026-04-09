@@ -1,0 +1,215 @@
+Organizations:
+  - &GovernmentOrg
+    Name: GovernmentOrgMSP
+    ID: GovernmentOrgMSP
+    MSPDir: crypto-config/peerOrganizations/gov.verifarm.in/msp
+    Policies:
+      Readers:
+        Type: Signature
+        Rule: "OR('GovernmentOrgMSP.admin', 'GovernmentOrgMSP.peer', 'GovernmentOrgMSP.client')"
+      Writers:
+        Type: Signature
+        Rule: "OR('GovernmentOrgMSP.admin', 'GovernmentOrgMSP.client')"
+      Admins:
+        Type: Signature
+        Rule: "OR('GovernmentOrgMSP.admin')"
+      Endorsement:
+        Type: Signature
+        Rule: "OR('GovernmentOrgMSP.peer')"
+    OrdererEndpoints:
+      - orderer1.gov.verifarm.in:7050
+      - orderer2.gov.verifarm.in:7050
+      - orderer3.gov.verifarm.in:7050
+
+  - &MandiOrg
+    Name: MandiOrgMSP
+    ID: MandiOrgMSP
+    MSPDir: crypto-config/peerOrganizations/mandi.verifarm.in/msp
+    Policies:
+      Readers:
+        Type: Signature
+        Rule: "OR('MandiOrgMSP.admin', 'MandiOrgMSP.peer', 'MandiOrgMSP.client')"
+      Writers:
+        Type: Signature
+        Rule: "OR('MandiOrgMSP.admin', 'MandiOrgMSP.client')"
+      Admins:
+        Type: Signature
+        Rule: "OR('MandiOrgMSP.admin')"
+      Endorsement:
+        Type: Signature
+        Rule: "OR('MandiOrgMSP.peer')"
+
+  - &FPOOrg
+    Name: FPOOrgMSP
+    ID: FPOOrgMSP
+    MSPDir: crypto-config/peerOrganizations/fpo.verifarm.in/msp
+    Policies:
+      Readers:
+        Type: Signature
+        Rule: "OR('FPOOrgMSP.admin', 'FPOOrgMSP.peer', 'FPOOrgMSP.client')"
+      Writers:
+        Type: Signature
+        Rule: "OR('FPOOrgMSP.admin', 'FPOOrgMSP.client')"
+      Admins:
+        Type: Signature
+        Rule: "OR('FPOOrgMSP.admin')"
+      Endorsement:
+        Type: Signature
+        Rule: "OR('FPOOrgMSP.peer')"
+
+  - &TransporterOrg
+    Name: TransporterOrgMSP
+    ID: TransporterOrgMSP
+    MSPDir: crypto-config/peerOrganizations/transporter.verifarm.in/msp
+    Policies:
+      Readers:
+        Type: Signature
+        Rule: "OR('TransporterOrgMSP.admin', 'TransporterOrgMSP.peer', 'TransporterOrgMSP.client')"
+      Writers:
+        Type: Signature
+        Rule: "OR('TransporterOrgMSP.admin', 'TransporterOrgMSP.client')"
+      Admins:
+        Type: Signature
+        Rule: "OR('TransporterOrgMSP.admin')"
+      Endorsement:
+        Type: Signature
+        Rule: "OR('TransporterOrgMSP.peer')"
+
+  - &ProcessorOrg
+    Name: ProcessorOrgMSP
+    ID: ProcessorOrgMSP
+    MSPDir: crypto-config/peerOrganizations/processor.verifarm.in/msp
+    Policies:
+      Readers:
+        Type: Signature
+        Rule: "OR('ProcessorOrgMSP.admin', 'ProcessorOrgMSP.peer', 'ProcessorOrgMSP.client')"
+      Writers:
+        Type: Signature
+        Rule: "OR('ProcessorOrgMSP.admin', 'ProcessorOrgMSP.client')"
+      Admins:
+        Type: Signature
+        Rule: "OR('ProcessorOrgMSP.admin')"
+      Endorsement:
+        Type: Signature
+        Rule: "OR('ProcessorOrgMSP.peer')"
+
+  - &RetailerOrg
+    Name: RetailerOrgMSP
+    ID: RetailerOrgMSP
+    MSPDir: crypto-config/peerOrganizations/retailer.verifarm.in/msp
+    Policies:
+      Readers:
+        Type: Signature
+        Rule: "OR('RetailerOrgMSP.admin', 'RetailerOrgMSP.peer', 'RetailerOrgMSP.client')"
+      Writers:
+        Type: Signature
+        Rule: "OR('RetailerOrgMSP.admin', 'RetailerOrgMSP.client')"
+      Admins:
+        Type: Signature
+        Rule: "OR('RetailerOrgMSP.admin')"
+      Endorsement:
+        Type: Signature
+        Rule: "OR('RetailerOrgMSP.peer')"
+
+Capabilities:
+  Channel: &ChannelCapabilities
+    V2_0: true
+  Orderer: &OrdererCapabilities
+    V2_0: true
+  Application: &ApplicationCapabilities
+    V2_0: true
+
+Application: &ApplicationDefaults
+  Organizations:
+  Policies:
+    Readers:
+      Type: ImplicitMeta
+      Rule: "ANY Readers"
+    Writers:
+      Type: ImplicitMeta
+      Rule: "ANY Writers"
+    Admins:
+      Type: ImplicitMeta
+      Rule: "MAJORITY Admins"
+    LifecycleEndorsement:
+      Type: ImplicitMeta
+      Rule: "MAJORITY Endorsement"
+    Endorsement:
+      Type: ImplicitMeta
+      Rule: "MAJORITY Endorsement"
+  Capabilities:
+    <<: *ApplicationCapabilities
+
+Orderer: &OrdererDefaults
+  OrdererType: etcdraft
+  Addresses:
+    - orderer1.gov.verifarm.in:7050
+    - orderer2.gov.verifarm.in:7050
+    - orderer3.gov.verifarm.in:7050
+  BatchTimeout: 2s
+  BatchSize:
+    MaxMessageCount: 10
+    AbsoluteMaxBytes: 99 MB
+    PreferredMaxBytes: 512 KB
+  Organizations:
+  Policies:
+    Readers:
+      Type: ImplicitMeta
+      Rule: "ANY Readers"
+    Writers:
+      Type: ImplicitMeta
+      Rule: "ANY Writers"
+    Admins:
+      Type: ImplicitMeta
+      Rule: "MAJORITY Admins"
+    BlockValidation:
+      Type: ImplicitMeta
+      Rule: "ANY Writers"
+
+Channel: &ChannelDefaults
+  Policies:
+    Readers:
+      Type: ImplicitMeta
+      Rule: "ANY Readers"
+    Writers:
+      Type: ImplicitMeta
+      Rule: "ANY Writers"
+    Admins:
+      Type: ImplicitMeta
+      Rule: "MAJORITY Admins"
+  Capabilities:
+    <<: *ChannelCapabilities
+
+Profiles:
+  VeriFarmGenesis:
+    <<: *ChannelDefaults
+    Orderer:
+      <<: *OrdererDefaults
+      Organizations:
+        - *GovernmentOrg
+      Capabilities:
+        <<: *OrdererCapabilities
+    Consortiums:
+      VeriFarmConsortium:
+        Organizations:
+          - *GovernmentOrg
+          - *MandiOrg
+          - *FPOOrg
+          - *TransporterOrg
+          - *ProcessorOrg
+          - *RetailerOrg
+
+  VeriFarmChannel:
+    Consortium: VeriFarmConsortium
+    <<: *ChannelDefaults
+    Application:
+      <<: *ApplicationDefaults
+      Organizations:
+        - *GovernmentOrg
+        - *MandiOrg
+        - *FPOOrg
+        - *TransporterOrg
+        - *ProcessorOrg
+        - *RetailerOrg
+      Capabilities:
+        <<: *ApplicationCapabilities

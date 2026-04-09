@@ -1,0 +1,2 @@
+# Placeholder for Hyperledger Fabric network configuration files
+# (e.g., configtx.yaml, crypto-config.yaml)

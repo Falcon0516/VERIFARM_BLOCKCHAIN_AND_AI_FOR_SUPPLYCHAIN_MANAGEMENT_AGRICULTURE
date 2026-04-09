@@ -1,0 +1,347 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Farmer {
+  id               String    @id @default(cuid())
+  farmer_id        String    @unique  // KA-TMK-20345
+  aadhaar_hash     String    @unique  // SHA-256 hash
+  name             String
+  mobile_hash      String
+  farm_location    String
+  district         String
+  taluk            String
+  village          String
+  survey_number    String
+  crop_types       String[]  // PostgreSQL array
+  wallet_address   String    @unique
+  bank_account_ref String    // encrypted reference
+  taluk_office     String
+  registration_date DateTime
+  trust_score      Float     @default(5.0)
+  trust_badge      String    @default("STANDARD")
+  status           String    @default("ACTIVE")  // ACTIVE, INACTIVE, SUSPENDED
+  blockchain_synced Boolean  @default(false)
+  created_at       DateTime  @default(now())
+  updated_at       DateTime  @updatedAt
+  
+  harvest_tokens   HarvestToken[]
+  transactions     MandiTransaction[]
+  notifications    Notification[]
+  
+  @@index([district])
+  @@index([taluk])
+  @@index([status])
+}
+
+model HarvestToken {
+  id               String    @id @default(cuid())
+  token_id         String    @unique  // RAGI-TK-2026-001
+  farmer_id        String
+  crop             String    // Ragi, Tomato, Turmeric, Rice, Mango
+  declared_qty_kg  Float
+  verified_qty_kg  Float?
+  variation_pct    Float?
+  harvest_date     DateTime
+  location         String
+  district         String
+  season           String    // Kharif, Rabi, Zaid
+  qr_code_hash     String?
+  qr_code_url      String?   // S3 URL
+  verified_by_id   String?
+  mandi_id         String?
+  status           String    @default("DECLARED")  // DECLARED, VERIFIED, SOLD
+  blockchain_synced Boolean  @default(false)
+  created_at       DateTime  @default(now())
+  updated_at       DateTime  @updatedAt
+  
+  farmer           Farmer    @relation(fields: [farmer_id], references: [farmer_id])
+  transaction      MandiTransaction?
+  
+  @@index([farmer_id])
+  @@index([crop])
+  @@index([district])
+  @@index([status])
+  @@index([season])
+}
+
+model MandiTransaction {
+  id                   String    @id @default(cuid())
+  txn_id               String    @unique  // TXN-MND-2026-00891
+  token_id             String    @unique
+  farmer_id            String
+  trader_id            String
+  mandi_id             String
+  crop                 String
+  district             String
+  quantity_kg          Float
+  price_per_quintal    Float
+  msp_at_time          Float
+  mandi_avg_at_time    Float
+  total_amount         Float
+  commission_declared  Float
+  net_farmer_amount    Float
+  payment_mode         String    // cash, bank_transfer, cheque, upi
+  payment_ref          String?
+  validation_status    String    // APPROVED, BLOCKED, FLAGGED
+  block_reason         String?
+  timestamp            DateTime
+  location             String
+  blockchain_synced    Boolean   @default(false)
+  created_at           DateTime  @default(now())
+  
+  farmer               Farmer    @relation(fields: [farmer_id], references: [farmer_id])
+  harvest_token        HarvestToken @relation(fields: [token_id], references: [token_id])
+  
+  @@index([farmer_id])
+  @@index([trader_id])
+  @@index([mandi_id])
+  @@index([crop])
+  @@index([district])
+  @@index([validation_status])
+  @@index([timestamp])
+}
+
+model CustodyRecord {
+  id                  String    @id @default(cuid())
+  custody_id          String    @unique  // CUST-TRP-2026-00112
+  token_id            String
+  from_entity         String
+  to_entity           String
+  transporter_id      String
+  vehicle_number      String
+  vehicle_photo_s3    String?
+  vehicle_photo_ipfs  String?
+  load_timestamp      DateTime
+  load_gps            String    // "lat,lng"
+  expected_dest_gps   String?
+  delivery_timestamp  DateTime?
+  delivery_gps        String?
+  bags_loaded         Int
+  bags_delivered      Int?
+  route_deviation     Boolean   @default(false)
+  deviation_km        Float?
+  status              String    @default("IN_TRANSIT")  // IN_TRANSIT, DELIVERED, DISPUTED
+  blockchain_synced   Boolean   @default(false)
+  created_at          DateTime  @default(now())
+  updated_at          DateTime  @updatedAt
+  
+  @@index([token_id])
+  @@index([transporter_id])
+  @@index([status])
+}
+
+model ProcessingRecord {
+  id                  String    @id @default(cuid())
+  batch_id            String    @unique
+  source_token_id     String
+  processed_token_id  String?   @unique
+  processor_id        String
+  fssai_license       String
+  gst_number          String
+  input_qty_kg        Float
+  output_qty_kg       Float?
+  yield_pct           Float?
+  process_type        String    // milling, drying, grading
+  intake_date         DateTime
+  output_date         DateTime?
+  yield_anomaly       Boolean   @default(false)
+  status              String    @default("IN_PROCESS")  // IN_PROCESS, COMPLETE
+  blockchain_synced   Boolean   @default(false)
+  created_at          DateTime  @default(now())
+  
+  @@index([processor_id])
+  @@index([source_token_id])
+}
+
+model RetailRecord {
+  id                    String    @id @default(cuid())
+  retail_id             String    @unique
+  processed_token_id    String
+  retailer_id           String
+  retail_price_per_kg   Float
+  packaging_date        DateTime
+  store_location        String
+  received_qty_kg       Float
+  consumer_qr_hash      String?
+  consumer_qr_url       String?
+  blockchain_synced     Boolean   @default(false)
+  created_at            DateTime  @default(now())
+  
+  @@index([retailer_id])
+  @@index([processed_token_id])
+}
+
+model User {
+  id           String    @id @default(cuid())
+  phone        String    @unique
+  phone_hash   String    @unique  // for lookup without storing raw phone
+  role         String    // FARMER, MANDI_OPERATOR, TRADER, TRANSPORTER, PROCESSOR, RETAILER, GOVERNMENT, QUALITY_INSPECTOR
+  entity_id    String    // links to farmer_id, trader_id, etc.
+  name         String
+  district     String?
+  taluk        String?
+  is_active    Boolean   @default(true)
+  last_login   DateTime?
+  fcm_token    String?   // Firebase push notification token
+  language     String    @default("kn")  // kn=Kannada, hi=Hindi, en=English
+  created_at   DateTime  @default(now())
+  updated_at   DateTime  @updatedAt
+  
+  refresh_tokens RefreshToken[]
+  
+  @@index([role])
+  @@index([entity_id])
+}
+
+model RefreshToken {
+  id         String    @id @default(cuid())
+  token      String    @unique
+  user_id    String
+  expires_at DateTime
+  revoked    Boolean   @default(false)
+  created_at DateTime  @default(now())
+  
+  user       User      @relation(fields: [user_id], references: [id])
+}
+
+model MandiOperator {
+  id              String    @id @default(cuid())
+  operator_id     String    @unique
+  name            String
+  apmc_license    String    @unique
+  mandi_id        String
+  mandi_name      String
+  district        String
+  is_active       Boolean   @default(true)
+  trust_score     Float     @default(5.0)
+  trust_badge     String    @default("STANDARD")
+  created_at      DateTime  @default(now())
+}
+
+model Trader {
+  id              String    @id @default(cuid())
+  trader_id       String    @unique
+  name            String
+  apmc_license    String    @unique
+  mandi_id        String
+  district        String
+  is_active       Boolean   @default(true)
+  trust_score     Float     @default(5.0)
+  trust_badge     String    @default("STANDARD")
+  created_at      DateTime  @default(now())
+}
+
+model Transporter {
+  id              String    @id @default(cuid())
+  transporter_id  String    @unique
+  name            String
+  vehicle_number  String
+  license_number  String    @unique
+  is_active       Boolean   @default(true)
+  trust_score     Float     @default(5.0)
+  trust_badge     String    @default("STANDARD")
+  created_at      DateTime  @default(now())
+}
+
+model Processor {
+  id              String    @id @default(cuid())
+  processor_id    String    @unique
+  name            String
+  fssai_license   String    @unique
+  gst_number      String    @unique
+  process_types   String[]
+  district        String
+  is_active       Boolean   @default(true)
+  trust_score     Float     @default(5.0)
+  trust_badge     String    @default("STANDARD")
+  created_at      DateTime  @default(now())
+}
+
+model Retailer {
+  id              String    @id @default(cuid())
+  retailer_id     String    @unique
+  name            String
+  gst_number      String    @unique
+  fssai_license   String?
+  store_location  String
+  district        String
+  is_active       Boolean   @default(true)
+  trust_score     Float     @default(5.0)
+  created_at      DateTime  @default(now())
+}
+
+model Notification {
+  id           String    @id @default(cuid())
+  farmer_id    String?
+  entity_id    String    // who received it
+  channel      String    // CALL, WHATSAPP, SMS
+  flow         String    // REGISTRATION, HARVEST, ALERT, PAYMENT, PASSPORT
+  status       String    // SENT, FAILED, PENDING, DELIVERED
+  message      String?
+  reference_id String?   // txnID/tokenID this notification is about
+  retry_count  Int       @default(0)
+  sent_at      DateTime?
+  created_at   DateTime  @default(now())
+  
+  farmer       Farmer?   @relation(fields: [farmer_id], references: [farmer_id])
+  
+  @@index([entity_id])
+  @@index([status])
+  @@index([created_at])
+}
+
+model AnomalyFlag {
+  id                 String    @id @default(cuid())
+  flag_id            String    @unique
+  type               String    // BELOW_MSP_PATTERN, QUANTITY_SPIKE, COMMISSION_SUPPRESSION, ROUTE_DEVIATION, YIELD_ANOMALY, GHOST_FARMER
+  entity_id          String
+  entity_type        String
+  severity           String    // LOW, MEDIUM, HIGH, CRITICAL
+  detail             String
+  recommended_action String
+  status             String    @default("OPEN")  // OPEN, REVIEWED, ESCALATED, RESOLVED
+  reviewed_by        String?
+  reviewed_at        DateTime?
+  created_at         DateTime  @default(now())
+  
+  @@index([entity_id])
+  @@index([type])
+  @@index([severity])
+  @@index([status])
+}
+
+model PricingCache {
+  id           String    @id @default(cuid())
+  crop         String
+  district     String?
+  price_type   String    // MSP, MANDI_AVG, MANDI_MIN, MANDI_MAX
+  price        Float
+  unit         String    @default("per_quintal")
+  source       String    // AGMARKNET, ENAM, MANUAL
+  valid_from   DateTime
+  valid_until  DateTime
+  created_at   DateTime  @default(now())
+  
+  @@unique([crop, district, price_type, valid_from])
+  @@index([crop])
+  @@index([district])
+  @@index([valid_until])
+}
+
+model OtpVerification {
+  id         String    @id @default(cuid())
+  phone      String
+  otp_hash   String    // hashed OTP
+  purpose    String    // LOGIN, REGISTRATION, AADHAAR
+  expires_at DateTime
+  used       Boolean   @default(false)
+  created_at DateTime  @default(now())
+  
+  @@index([phone])
+}

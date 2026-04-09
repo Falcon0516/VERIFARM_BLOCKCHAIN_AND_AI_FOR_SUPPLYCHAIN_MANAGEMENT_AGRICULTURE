@@ -1,0 +1,28 @@
+{
+  "login": {
+    "title": "VeriFarm में आपका स्वागत है",
+    "mobile_tab": "मोबाइल OTP",
+    "aadhaar_tab": "आधार OTP",
+    "license_tab": "लाइसेंस",
+    "send_otp": "OTP भेजें",
+    "verify": "सत्यापित करें"
+  },
+  "farmer": {
+    "passport_title": "किसान पासपोर्ट",
+    "harvest_title": "मेरी फसलें",
+    "payment_title": "भुगतान",
+    "price_check": "मूल्य जांचें"
+  },
+  "trust": {
+    "trusted": "विश्वसनीय",
+    "standard": "सामान्य",
+    "watch_list": "निगरानी सूची",
+    "suspended": "निलंबित"
+  },
+  "price": {
+    "msp_label": "न्यूनतम समर्थन मूल्य (MSP)",
+    "mandi_avg": "मंडी औसत",
+    "allowed_range": "अनुमत सीमा",
+    "below_msp_warning": "⚠️ MSP से नीचे! लेनदेन रोक दिया जाएगा।"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "login": {
+    "title": "VeriFarm ಗೆ ಸ್ವಾಗತ",
+    "mobile_tab": "ಮೊಬೈಲ್ OTP",
+    "aadhaar_tab": "ಆಧಾರ್ OTP",
+    "license_tab": "ಲೈಸೆನ್ಸ್",
+    "send_otp": "OTP ಕಳುಹಿಸಿ",
+    "verify": "ಪರಿಶೀಲಿಸಿ"
+  },
+  "farmer": {
+    "passport_title": "ರೈತ ಪಾಸ್ಪೋರ್ಟ್",
+    "harvest_title": "ನನ್ನ ಬೆಳೆಗಳು",
+    "payment_title": "ಪಾವತಿಗಳು",
+    "price_check": "ಬೆಲೆ ಪರಿಶೀಲಿಸಿ"
+  },
+  "trust": {
+    "trusted": "ವಿಶ್ವಾಸಾರ್ಹ",
+    "standard": "ಸಾಮಾನ್ಯ",
+    "watch_list": "ಮೇಲ್ವಿಚಾರಣೆ",
+    "suspended": "ಅಮಾನತು"
+  },
+  "price": {
+    "msp_label": "ಕನಿಷ್ಠ ಬೆಂಬಲ ಬೆಲೆ",
+    "mandi_avg": "ಮಂಡಿ ಸರಾಸರಿ",
+    "allowed_range": "ಅನುಮತಿಸಿದ ಶ್ರೇಣಿ",
+    "below_msp_warning": "⚠️ MSP ಗಿಂತ ಕಡಿಮೆ! ವ್ಯವಹಾರ ನಿರ್ಬಂಧಿಸಲಾಗುತ್ತದೆ."
+  }
+}

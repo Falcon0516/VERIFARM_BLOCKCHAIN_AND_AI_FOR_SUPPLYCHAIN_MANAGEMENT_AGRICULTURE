@@ -1,0 +1,57 @@
+OrdererOrgs:
+  - Name: GovernmentOrg
+    Domain: gov.verifarm.in
+    EnableNodeOUs: true
+    Specs:
+      - Hostname: orderer1
+      - Hostname: orderer2
+      - Hostname: orderer3
+
+PeerOrgs:
+  - Name: GovernmentOrg
+    Domain: gov.verifarm.in
+    EnableNodeOUs: true
+    Template:
+      Count: 2
+    Users:
+      Count: 1
+
+  - Name: MandiOrg
+    Domain: mandi.verifarm.in
+    EnableNodeOUs: true
+    Template:
+      Count: 2
+    Users:
+      Count: 1
+
+  - Name: FPOOrg
+    Domain: fpo.verifarm.in
+    EnableNodeOUs: true
+    Template:
+      Count: 2
+    Users:
+      Count: 1
+
+  - Name: TransporterOrg
+    Domain: transporter.verifarm.in
+    EnableNodeOUs: true
+    Template:
+      Count: 2
+    Users:
+      Count: 1
+
+  - Name: ProcessorOrg
+    Domain: processor.verifarm.in
+    EnableNodeOUs: true
+    Template:
+      Count: 2
+    Users:
+      Count: 1
+
+  - Name: RetailerOrg
+    Domain: retailer.verifarm.in
+    EnableNodeOUs: true
+    Template:
+      Count: 2
+    Users:
+      Count: 1

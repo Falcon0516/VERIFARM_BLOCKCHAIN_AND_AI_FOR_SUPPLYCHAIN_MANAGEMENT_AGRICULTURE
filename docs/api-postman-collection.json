@@ -1,0 +1,51 @@
+{
+  "info": {
+    "name": "VeriFarm API Reference",
+    "description": "Postman Collection for all VeriFarm Backend API Modules",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Auth Module",
+      "item": [
+        { "name": "Send OTP", "request": { "method": "POST", "url": "{{baseUrl}}/api/v1/auth/send-otp", "body": { "mode": "raw", "raw": "{\"phone\": \"9876543210\"}" } } },
+        { "name": "Verify OTP", "request": { "method": "POST", "url": "{{baseUrl}}/api/v1/auth/verify-otp", "body": { "mode": "raw", "raw": "{\"phone\": \"9876543210\", \"otp\": \"123456\"}" } } }
+      ]
+    },
+    {
+      "name": "2. Farmer Module",
+      "item": [
+        { "name": "Register Farmer", "request": { "method": "POST", "url": "{{baseUrl}}/api/v1/farmer/register" } },
+        { "name": "Get Profile", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/farmer/KA-TMK-12345" } }
+      ]
+    },
+    {
+      "name": "3. Harvest Module",
+      "item": [
+        { "name": "Declare Harvest", "request": { "method": "POST", "url": "{{baseUrl}}/api/v1/harvest/declare" } },
+        { "name": "Verify Harvest", "request": { "method": "POST", "url": "{{baseUrl}}/api/v1/harvest/verify" } }
+      ]
+    },
+    {
+      "name": "4. Pricing Engine",
+      "item": [
+        { "name": "Get Price Range", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/pricing/range/Ragi/Tumkur" } }
+      ]
+    },
+    {
+      "name": "5. Mandi Transaction",
+      "item": [
+        { "name": "Initiate Txn", "request": { "method": "POST", "url": "{{baseUrl}}/api/v1/transaction/initiate" } }
+      ]
+    },
+    {
+      "name": "Government Dashboard",
+      "item": [
+        { "name": "Get Summary", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/gov/dashboard/summary" } }
+      ]
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:4000" }
+  ]
+}
